@@ -69,7 +69,7 @@ export const config = {
     poke: {
       groom: ['Ê! Vest thuê đấy, đừng sờ.', 'Chọc nữa anh méc vợ.', 'Vợ ơi, có người chọc anh!', 'Rơi cả đầu rồi đây này!', 'Đi cỗ nhớ mang phong bì, đừng mang người yêu cũ.'],
       bride: ['Chọc chồng chị thì được, chọc chị thì không.', 'Lương tháng này chị giữ rồi nhé.', 'Em ăn gì cũng được. Trừ mấy món anh vừa kể.', 'Chị đang tìm đôi dép...', 'Ảnh này chị chưa duyệt, xóa đi.'],
-      friend1: ['Em chỉ đến ăn cỗ thôi.', 'Bàn nào có thanh huệ thì xếp em vào.', 'Không thì Trần Thu Trang cũng được', 'Nó hứa bao em chầu trà đá từ đời nào rồi.'],
+      friend1: ['Em chỉ đến ăn cỗ thôi.', 'Bàn nào có thanh huệ thì xếp em vào.', 'Nó hứa bao em chầu trà đá từ đời nào rồi.'],
       friend2: ['Bao giờ tới lượt em?', 'Kính này đeo để giấu nước mắt.', 'Nam ơi, trả tao 200 nghìn!', 'Nhà gái còn ai chưa có đôi không?'],
     },
     // Chữ nảy lên khi khách nhấp vào chỗ trống
