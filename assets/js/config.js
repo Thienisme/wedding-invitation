@@ -241,7 +241,7 @@ export const config = {
    * Điền cả hai: Live Mode. Chỉ dùng Publishable Key (sb_publishable_...).
    * TUYỆT ĐỐI KHÔNG dán Secret Key hoặc service_role key vào đây. */
   supabase: {
-    url: '',
-    publishableKey: '',
+    url: 'https://rtyvlsmnviqaueqzwuhj.supabase.co',
+    publishableKey: 'sb_publishable_qutV8JhOT2OQNQHXWTREsw_xwV0SYC6',
   },
 };
