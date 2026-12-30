@@ -1,0 +1,34 @@
+/* Mobile First: file này chỉ bổ sung cho các màn hình đặc biệt */
+
+@media (max-width: 359px) {
+  .dateline { font-size: 1.1rem; }
+  .dateline__day { padding-inline: 0.75rem; font-size: 3rem; }
+  .family { font-size: 0.9rem; }
+}
+
+/* Màn hình rộng hơn cột thiệp: phố đêm mờ phía sau */
+@media (min-width: 481px) and (min-height: 521px) {
+  html { background: #010b24; }
+  html::before { content: ''; position: fixed; inset: 0; z-index: -1; background: url('../images/street.webp') center bottom / auto 80svh repeat-x; opacity: 0.32; }
+  body { border-inline: var(--border); box-sizing: content-box; box-shadow: 0 0 60px rgb(0 0 0 / 0.6); }
+}
+
+@media (min-width: 900px) {
+  .lightbox__nav { bottom: auto; top: calc(50% - 1.5rem); }
+  .lightbox__image { max-width: calc(100vw - 10rem); max-height: 88svh; }
+}
+
+/* Điện thoại xoay ngang: nhân vật bên trái, lời mời và nút bên phải */
+@media (max-height: 520px) and (orientation: landscape) {
+  :root { --col: 60rem; }
+  .opening, .hero, .footer { background-size: auto 26rem; }
+  .opening__inner { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; max-width: 52rem; padding-block: 0.75rem; }
+  .opening__stage { display: contents; }
+  .opening__crew { grid-area: 1 / 1 / span 3; width: 100%; max-height: 90svh; margin: 0; }
+  .opening__names { font-size: 2.2rem; }
+  .opening__guest { justify-self: center; --tail: 12%; }
+  .opening .button { justify-self: center; }
+  .hero__title { max-width: none; font-size: 3.6rem; }
+  .hero__names { font-size: 2.4rem; }
+  .hero__bike { width: 15rem; }
+}

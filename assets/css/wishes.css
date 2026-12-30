@@ -1,0 +1,61 @@
+/* ===== Form viết và danh sách lời chúc, nằm trong khung .live-sheet ===== */
+.notice { margin-top: var(--space-3); padding: 0.75rem 1rem; border: 2px dashed var(--ink); border-radius: var(--radius-small); font-size: var(--size-small); line-height: 1.6; }
+
+.wish-form { margin-top: var(--space-3); padding: 1.5rem 1.4rem 1.2rem; background: var(--white); border: var(--border); border-radius: var(--radius); box-shadow: 8px 8px 0 var(--ink); }
+.field + .field { margin-top: var(--space-2); }
+.field label { display: block; margin-bottom: 0.35rem; font-weight: 600; }
+.field input,
+.field textarea {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-small);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field textarea { resize: vertical; min-height: 7.5rem; }
+.field input:focus,
+.field textarea:focus { outline: none; box-shadow: 0 0 0 3px var(--yellow); }
+.field [aria-invalid='true'] { border-color: var(--error); }
+.field__error { font-size: var(--size-small); color: var(--error); }
+.field__foot { display: flex; justify-content: space-between; gap: var(--space-2); margin-top: 0.25rem; }
+.field__count { margin-left: auto; font-size: var(--size-small); color: var(--text-soft); font-variant-numeric: tabular-nums; }
+.field__count.is-over { color: var(--error); font-weight: 600; }
+.wish-form .button { margin-top: var(--space-2); width: 100%; }
+.wish-form__result { min-height: 1.75rem; margin-top: 0.75rem; font-weight: 500; text-align: center; }
+.wish-form__result.is-error { color: var(--error); }
+
+.wish-board { display: flex; flex-direction: column; min-width: 0; }
+.wish-board__bar { display: flex; align-items: center; justify-content: space-between; min-height: 2.75rem; }
+.wish-board__status { font-size: var(--size-small); color: var(--text-soft); }
+.wish-board__viewport { position: relative; height: min(22rem, 45svh); overflow: hidden; }
+.wish-board__viewport.is-running { -webkit-mask-image: linear-gradient(transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(transparent, #000 7%, #000 93%, transparent); }
+.wish-board__viewport.is-manual { overflow-y: auto; }
+.wish-board__viewport.is-static { height: auto; }
+.wish-board__track { will-change: transform; }
+
+/* Khoảng cách nằm trong padding của từng mục để chiều cao một vòng lặp luôn chính xác */
+.wish-list { position: relative; }
+.wish-list > li { padding: 0 2px 1rem; }
+.wish {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  gap: 0 1rem;
+  padding: 1.25rem 1.25rem 1.1rem;
+  border: var(--border);
+  background: var(--white);
+  border-radius: var(--radius);
+}
+.wish__initial { grid-row: 1 / span 2; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--yellow); border: var(--border); font: 600 1.15rem / 1 var(--font-display); }
+.wish__message { font-size: 1.05rem; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
+.wish__meta { margin-top: 0.7rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; font-size: var(--size-small); }
+.wish__name { font-weight: 600; overflow-wrap: anywhere; min-width: 0; }
+.wish__time { color: var(--text-soft); }
+
+.wish-board__state { padding: var(--space-5) var(--space-3); border: var(--border); border-radius: var(--radius); background: var(--white); text-align: center; font-size: 1.15rem; font-weight: 500; }
+.wish-board__state .button { margin-top: var(--space-2); font: 500 1rem / 1.5 var(--font-body); }
+/* Mỗi lời chúc một màu huy hiệu */
+.wish-list > li:nth-child(3n) .wish__initial { background: var(--mint); }
+.wish-list > li:nth-child(3n + 1) .wish__initial { background: #ff9aa8; }

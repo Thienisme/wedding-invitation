@@ -1,0 +1,51 @@
+:root {
+  /* Màu gốc */
+  --ink: #1c1830; /* viền mực và chữ */
+  --night: #011238;
+  --road: #3a3a48;
+  --red: #e5372b;
+  --red-deep: #b8261d; /* đủ tương phản cho chữ nhỏ trên nền sáng */
+  --yellow: #ffc52e;
+  --mint: #7fd6c2;
+  --peach: #ffd9c2;
+  --cream: #fff7e6;
+  --white: #ffffff;
+
+  /* Vai trò */
+  --text: var(--ink);
+  --text-soft: #57506f;
+  --error: #b3261e;
+  --border: 3px solid var(--ink);
+
+  /* Chữ */
+  --font-display: 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-formal: 'Cormorant Garamond', 'Times New Roman', serif; /* riêng thiệp mời trang trọng */
+  --font-script: 'Great Vibes', 'Cormorant Garamond', cursive;
+  --font-body: 'Be Vietnam Pro', system-ui, sans-serif;
+  --size-small: 0.875rem;
+  --size-body: 1rem;
+  --size-title: clamp(2rem, 1.5rem + calc(2.4 * var(--vw)), 3.5rem);
+
+  /* Thiệp là một cột hẹp ở giữa, máy tính cũng xem như trên điện thoại */
+  --col: 30rem;
+  --vw: min(1vw, 0.3rem); /* 1% bề rộng cột */
+  --edge: calc(max(0px, 50% - var(--col) / 2) + 1rem); /* lề của các nút nổi, tính từ mép màn hình */
+
+  /* Khoảng cách */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-section: clamp(4rem, 2.9rem + calc(5 * var(--vw)), 7rem);
+  --gutter: clamp(1.25rem, calc(5 * var(--vw)), 3rem);
+  --container: 66rem;
+  --container-wide: 80rem;
+
+  /* Bo góc, bóng, chuyển động */
+  --radius-small: 8px;
+  --radius: 16px;
+  --pop: 5px 5px 0 var(--ink); /* bóng đổ kiểu truyện tranh */
+  --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
+  --bounce: cubic-bezier(0.3, 1.6, 0.5, 1);
+}

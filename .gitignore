@@ -1,0 +1,13 @@
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+.env
+.env.*
+node_modules/
+supabase/.temp/
+supabase/.branches/
+
+# Bản giao diện cũ, chỉ để dự phòng trên máy
+backup/

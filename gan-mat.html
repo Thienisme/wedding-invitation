@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Gắn mặt vào nhân vật</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/reset.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/animation.css">
+  <link rel="stylesheet" href="assets/css/pranks.css">
+  <style>
+    body { background: var(--cream); }
+    .tool { max-width: 72rem; margin-inline: auto; padding: 1.5rem 1rem 4rem; display: grid; gap: 1.5rem; }
+    .tool h1 { font-weight: 600; font-size: 2rem; line-height: 1.2; }
+    .tool h2 { font-weight: 600; font-size: 1.2rem; }
+    .tool section { display: grid; gap: 0.75rem; align-content: start; }
+    .who { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .who label { padding: 0.5rem 1rem; background: var(--white); border: var(--border); border-radius: 999px; cursor: pointer; }
+    .who label:has(:checked) { background: var(--yellow); }
+    #photo { width: 100%; border: var(--border); border-radius: var(--radius-small); background: var(--white); touch-action: none; cursor: crosshair; }
+    .stage { height: 22rem; padding: 1rem; background: var(--mint); border: var(--border); border-radius: var(--radius-small); overflow: hidden; }
+    .stage + .stage { background: #ffd9a0; }
+    input[type='range'] { width: 100%; }
+    code { display: block; padding: 0.75rem; background: var(--ink); color: var(--cream); border-radius: var(--radius-small); overflow-wrap: anywhere; }
+    @media (min-width: 850px) { .tool { grid-template-columns: 1fr 1fr; } .tool header { grid-column: 1 / -1; } }
+  </style>
+</head>
+<body>
+  <main class="tool">
+    <header>
+      <h1>Gắn mặt vào nhân vật</h1>
+      <p>Ảnh chỉ được xử lý ngay trong trình duyệt này, không gửi đi đâu.</p>
+    </header>
+    <section>
+      <h2>1. Chọn nhân vật và ảnh</h2>
+      <div class="who" id="who">
+        <label><input type="radio" name="who" value="groom" checked> Chú rể</label>
+        <label><input type="radio" name="who" value="bride"> Cô dâu</label>
+        <label><input type="radio" name="who" value="friend1"> Bạn tóc vàng</label>
+        <label><input type="radio" name="who" value="friend2"> Bạn tóc cam</label>
+      </div>
+      <input type="file" id="file" accept="image/*" aria-label="Chọn ảnh">
+      <h2>2. Vẽ một vòng quanh đầu, gồm cả tóc và tai</h2>
+      <canvas id="photo" width="600" height="420"></canvas>
+      <p id="message" role="status">Chọn ảnh nhìn thẳng, thấy rõ cả đầu.</p>
+    </section>
+    <section>
+      <h2>3. Chỉnh cỡ đầu</h2>
+      <label>Đầu to cỡ nào <input type="range" id="size" min="0.7" max="1.5" step="0.05" value="1"></label>
+      <div class="stage" id="preview-body"></div>
+      <div class="stage" id="preview-bike"></div>
+      <h2>4. Lấy file</h2>
+      <button class="button button--solid" id="save" type="button" disabled>Tải file PNG</button>
+      <p>Chép file vào <strong>assets/images/faces/</strong>, rồi thay dòng tương ứng trong mục <strong>cast</strong> của config.js:</p>
+      <code id="snippet"></code>
+    </section>
+  </main>
+  <script type="module" src="assets/js/face-tool.js"></script>
+</body>
+</html>
